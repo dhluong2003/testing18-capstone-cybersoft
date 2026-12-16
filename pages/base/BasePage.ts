@@ -1,4 +1,5 @@
 import { Locator, Page }from '@playwright/test'
+import { TimeOutConstant } from '../../constants/TimeoutConstants.ts';
 
 export class BasePage {
     protected page: Page;
@@ -7,8 +8,21 @@ export class BasePage {
         this.page = page;
     }
 
-    async click(locator: Locator){
-        await locator.click();
+    // common page interaction methods
+
+    async enterText(locator: Locator,
+                    text: string,
+                    timeOut: number = TimeOutConstant.TIME_OUT_DEFAULT
+    ){
+        await locator.fill(text, {timeout: timeOut});
+    }
+
+    async click(locator: Locator,
+                timeOut: number = TimeOutConstant.TIME_OUT_DEFAULT,
+    ){
+        await locator.click({
+            timeout: timeOut
+        });
     }
 }
 
