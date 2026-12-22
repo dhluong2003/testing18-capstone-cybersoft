@@ -2,7 +2,7 @@ import { Locator, Page }from '@playwright/test'
 import { TimeOutConstant } from '../../constants/TimeoutConstants.ts';
 
 export class BasePage {
-    protected page: Page;
+    protected page: Page
 
     constructor(page: Page){
         this.page = page;
