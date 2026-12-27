@@ -2,11 +2,13 @@ import { test as base} from "@playwright/test";
 import { HomePage } from "../pages/HomePage";
 import { RoomPage } from "../pages/RoomPage";
 import { SigninPage } from "../pages/SigninPage";
+import { RegisterPage } from "../pages/RegisterPage";
 
 type Fixtures = {
     homePage: HomePage,
     roomPage: RoomPage,
-    signinPage: SigninPage
+    signinPage: SigninPage,
+    registerPage: RegisterPage
 }
 
 export const test = base.extend<Fixtures>({
@@ -15,6 +17,9 @@ export const test = base.extend<Fixtures>({
     },
     signinPage: async ({page}, use) => {
         await use (new SigninPage(page))
+    },
+    registerPage: async ({page}, use) => {
+        await use (new RegisterPage(page))
     }
 })
 

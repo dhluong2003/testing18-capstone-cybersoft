@@ -15,6 +15,7 @@ export class SigninPage extends BasePage {
 
     constructor(page: Page){
         super(page);
+        this.USERPROFILE_BTN = page.locator('nav button:has(img)')
         this.SIGNIN_OPTION = page.getByRole('button', { name: 'Đăng nhập' })
         
         this.SIGNIN_DIALOG = page.getByRole('dialog');
@@ -22,7 +23,6 @@ export class SigninPage extends BasePage {
         this.PASSWORD_FIELD = page.getByRole('textbox', { name: 'Mật khẩu' })
         this.CLOSE_BTN = page.getByRole('button', { name: 'Close' })
         this.SIGNIN_BTN = this.SIGNIN_DIALOG.getByRole('button', { name: 'Đăng nhập' })
-        this.USERPROFILE_BTN = page.locator('nav button:has(img)')
 
     }
 
