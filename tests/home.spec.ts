@@ -3,6 +3,7 @@ import { HomePage } from "../pages/HomePage";
 
 test.describe("Home page", () => {
     test.beforeEach(async ({homePage}) => {
+
         await test.step("Mở trang home", async () => {
             await homePage.open();
         })
