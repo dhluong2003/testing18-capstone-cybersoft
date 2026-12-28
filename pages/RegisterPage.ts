@@ -21,12 +21,12 @@ export class RegisterPage extends BasePage {
         this.REGISTER_OPT = page.getByRole('button', { name: 'Đăng ký' })
 
         this.REGISTER_DIALOG = page.getByRole('dialog');
-        this.USERNAME_FIELD = this.REGISTER_DIALOG.getByRole('textbox', { name: 'Name' });
-        this.EMAIL_FIELD = this.REGISTER_DIALOG.getByRole('textbox', { name: 'Điền tên vào đây...' });
-        this.PASSWORD_FIELD = this.REGISTER_DIALOG.getByRole('textbox', { name: 'Điền mật khẩu....' });
-        this.PHONE_NR_FIELD = this.REGISTER_DIALOG.getByRole('textbox', { name: 'Phone number' });
-        this.BIRTHDAY = this.REGISTER_DIALOG.getByRole('textbox', { name: 'Birthday' });
-        this.GENDER = this.REGISTER_DIALOG.getByRole('combobox', { name: 'Gender' });
+        this.USERNAME_FIELD = this.REGISTER_DIALOG.getByLabel('Name');
+        this.EMAIL_FIELD = this.REGISTER_DIALOG.getByLabel('Email');
+        this.PASSWORD_FIELD = this.REGISTER_DIALOG.getByLabel('Password');
+        this.PHONE_NR_FIELD = this.REGISTER_DIALOG.getByLabel('Phone number');
+        this.BIRTHDAY = this.REGISTER_DIALOG.getByLabel('Birthday');
+        this.GENDER = this.REGISTER_DIALOG.getByLabel('Gender');
 
         this.REGISTER_BTN = page.getByRole('button', { name: 'Đăng ký' });
     }
@@ -43,6 +43,8 @@ export class RegisterPage extends BasePage {
     registerAccount = async(
                             birthday: string
     ): Promise<void> => {
+        await this.BIRTHDAY.click();
         await this.enterText(this.BIRTHDAY, birthday);
+        await this.BIRTHDAY.press('Enter');
     }
 }
