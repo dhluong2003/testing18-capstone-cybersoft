@@ -20,6 +20,9 @@ export const test = base.extend<Fixtures>({
     },
     registerPage: async ({page}, use) => {
         await use (new RegisterPage(page))
+    },
+    roomPage: async ({page}, use) => {
+        await use (new RoomPage(page))
     }
 })
 
