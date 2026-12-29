@@ -9,4 +9,8 @@ export class RoomPage extends BasePage{
     constructor(page: Page){
         super(page);
     }
+
+    open = async(): Promise<void>{
+        await this.page.goto("http://demo5.cybersoft.edu.vn/");
+    }
 }
