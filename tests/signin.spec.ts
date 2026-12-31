@@ -8,6 +8,7 @@ test.describe("Signin page", () => {
         })
     });
 
+    // TC_00 User signin
     test("Kiểm tra đăng nhập dùng tài khoản admin", async ({signinPage}) =>{
         await test.step("Mở hộp thoại đăng nhập", async () => {
             await signinPage.openLoginPrompt();
@@ -16,4 +17,11 @@ test.describe("Signin page", () => {
             await signinPage.login("admin@gmail.com", "123456");
         });
     });
+
+    test("Đăng nhập với email chưa từng dùng để đăng ký", async ({signinPage}) => {
+        await test.step("Mở hộp thoại đăng nhập", async () => {
+            await signinPage.openLoginPrompt();
+        })
+        await test.step("")
+    })
 });

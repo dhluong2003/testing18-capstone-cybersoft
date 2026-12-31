@@ -13,3 +13,6 @@ allure-results/
 
 # misc local files
 *.pdf
+
+# Environment variables
+*.env
