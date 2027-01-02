@@ -22,6 +22,10 @@ test.describe("Signin page", () => {
             }
             await signinPage.login(email, password);
         });
+        await test.step("Kiểm tra popup đăng nhập đúng", async () => {
+            await expect(signinPage.LOGIN_TOAST_NOTIFICATION).toHaveText("Đăng nhập thành công")
+        })
+        
     });
 
     // TC_01 Nonexistent email
@@ -30,11 +34,14 @@ test.describe("Signin page", () => {
             const {email, password} = signinData.unknownAccount();
             await signinPage.login(email, password);
         })
+        await test.step("Kiểm tra popup đăng nhập sai", async () => {
+            await expect(signinPage.LOGIN_TOAST_NOTIFICATION).toHaveText("Email hoặc mật khẩu không đúng !")
+        })
         
     })
 
-    // TC_02
-    test("Đăng nhập với email chưa từng dùng để đăng ký", async ({signinPage}) => {
+    // TC_02 Wrong password
+    test("Đăng nhập với password sai (email đã đăng ký)", async ({signinPage}) => {
         await test.step("Đăng nhập bằng username + password ngẫu nhiên", async () => {
             const testEmail = process.env.USER_NAME;
             if (!testEmail) {
@@ -43,17 +50,24 @@ test.describe("Signin page", () => {
             const {email, password} = signinData.wrongPassword(testEmail);
             await signinPage.login(email, password);
         })
-    })
-    // TC_03
-    test("Đăng nhập nhưng bỏ trống trường email", async ({signinPage}) => {
-        await test.step("", async () => {
-            
+        await test.step("Kiểm tra popup đăng nhập sai", async () => {
+            await expect(signinPage.LOGIN_TOAST_NOTIFICATION).toHaveText("Email hoặc mật khẩu không đúng !")
         })
     })
-    // TC_04
+    // TC_03 Email is empty
+    test("Đăng nhập nhưng bỏ trống trường email", async ({signinPage}) => {
+        await test.step("Tạo password + để trống email", async () => {
+            const testEmail = ''
+            const password = signinData.getRandomPassword();
+            await signinPage.login(testEmail, password);
+        })
+    })
+    // TC_04 Password is empty
     test("Đăng nhập nhưng bỏ trống password", async ({signinPage}) => {
         await test.step("", async () => {
-
+            const testEmail = process.env.USER_NAME;
+            const password = ''
+            await signinPage.login(testEmail, password);
         })
     })
 });
