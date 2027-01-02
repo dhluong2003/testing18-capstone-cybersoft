@@ -11,6 +11,7 @@ export class SigninPage extends BasePage {
     readonly SIGNIN_OPTION: Locator; // menu option when clicking on the user profile icon
     readonly SIGNIN_DIALOG: Locator;
     readonly USERPROFILE_BTN: Locator;
+    readonly LOGIN_TOAST_NOTIFICATION: Locator;
 
 
     constructor(page: Page){
@@ -23,6 +24,7 @@ export class SigninPage extends BasePage {
         this.PASSWORD_FIELD = page.getByRole('textbox', { name: 'Mật khẩu' })
         this.CLOSE_BTN = page.getByRole('button', { name: 'Close' })
         this.SIGNIN_BTN = this.SIGNIN_DIALOG.getByRole('button', { name: 'Đăng nhập' })
+        this.LOGIN_TOAST_NOTIFICATION = page.locator('div.ant-message-notice')
 
     }
 
